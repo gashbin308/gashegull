@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ckb-IQ" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf8f3" />
+    <title>Admin Dashboard | Flower Shop</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("flower-shop-theme");
+          var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : preferred;
+        } catch (_error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="preview-admin-page">
+    <header class="site-header">
+      <nav class="site-nav container" aria-label="Flower Shop">
+        <a class="brand" href="index.html"><img src="img/logo hom.jpg" alt="Flower Shop" /></a>
+        <div class="nav-tools">
+          <label class="sr-only" for="preview-language">Language</label>
+          <select class="language-select" id="preview-language" aria-label="Language">
+            <option value="ckb">کوردی</option>
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+          <button class="icon-button" id="preview-theme" type="button" aria-label="Toggle theme">◐</button>
+        </div>
+      </nav>
+    </header>
+    <main class="preview-admin-shell container">
+      <section class="preview-admin-card" aria-labelledby="preview-title">
+        <h1 id="preview-title">بەڕێوەبەرایەتی لەم پێشبینینەدا بەردەست نییە</h1>
+        <p id="preview-copy">ئەم وەشانە بۆ بینین و گەڕانە؛ پانێڵی ئەدمین تەنها لەسەر سێرڤەری ناوخۆیی Node.js بەردەستە.</p>
+        <a class="button" id="preview-home" href="index.html">گەڕانەوە بۆ سەرەکی</a>
+      </section>
+    </main>
+    <script>
+      (function () {
+        var text = {
+          ckb: {
+            lang: "ckb-IQ",
+            dir: "rtl",
+            title: "بەڕێوەبەرایەتی لەم پێشبینینەدا بەردەست نییە",
+            copy: "ئەم وەشانە بۆ بینین و گەڕانە؛ پانێڵی ئەدمین تەنها لەسەر سێرڤەری ناوخۆیی Node.js بەردەستە.",
+            home: "گەڕانەوە بۆ سەرەکی",
+            theme: "گۆڕینی دۆخی ڕووناکی و تاریکی"
+          },
+          ar: {
+            lang: "ar-IQ",
+            dir: "rtl",
+            title: "لوحة الإدارة غير متاحة في هذه المعاينة",
+            copy: "هذه النسخة للعرض والتصفح فقط؛ لوحة الإدارة متاحة على خادم Node.js المحلي.",
+            home: "العودة إلى الرئيسية",
+            theme: "تبديل الوضع الفاتح والداكن"
+          },
+          en: {
+            lang: "en",
+            dir: "ltr",
+            title: "Admin Dashboard is unavailable in this preview",
+            copy: "This copy is for viewing and browsing only. The Admin Dashboard is available on the local Node.js server.",
+            home: "Back to Home",
+            theme: "Toggle light and dark mode"
+          }
+        };
+        var selector = document.getElementById("preview-language");
+        var themeButton = document.getElementById("preview-theme");
+        var language = "ckb";
+        try {
+          language = localStorage.getItem("flower-shop-language") || language;
+        } catch (_error) {}
+        if (!text[language]) language = "ckb";
+        selector.value = language;
+
+        function renderLanguage() {
+          var copy = text[language];
+          document.documentElement.lang = copy.lang;
+          document.documentElement.dir = copy.dir;
+          document.getElementById("preview-title").textContent = copy.title;
+          document.getElementById("preview-copy").textContent = copy.copy;
+          document.getElementById("preview-home").textContent = copy.home;
+          themeButton.setAttribute("aria-label", copy.theme);
+        }
+
+        selector.addEventListener("change", function () {
+          language = selector.value;
+          try {
+            localStorage.setItem("flower-shop-language", language);
+          } catch (_error) {}
+          renderLanguage();
+        });
+        themeButton.addEventListener("click", function () {
+          var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("flower-shop-theme", next);
+          } catch (_error) {}
+        });
+        renderLanguage();
+      })();
+    </script>
+  </body>
+</html>

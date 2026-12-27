@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var saved;
+        try { saved = localStorage.getItem("flower-shop-theme"); } catch (error) { saved = null; }
+        var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : systemDark ? "dark" : "light";
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0;url=home.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>فرۆشگای گوڵ</title>
+  </head>
+  <body>
+    <p><a href="home.html">بەردەوام بە بۆ فرۆشگای گوڵ</a></p>
+  </body>
+</html>

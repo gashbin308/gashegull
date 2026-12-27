@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ckb-IQ" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf8f3" />
+    <title>Flower Shop Admin</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("flower-shop-theme");
+          var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : preferred;
+        } catch (_error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <a class="brand" href="home.html"><img src="img/logo hom.jpg" alt="Flower Shop" /><span data-copy="title">بەڕێوەبەرایەتی فرۆشگا</span></a>
+      <div class="admin-tools">
+        <label class="sr-only" for="admin-language" data-copy="language">زمان</label>
+        <select id="admin-language" class="language-select" aria-label="Language">
+          <option value="ckb">کوردی</option>
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+        <button class="icon-button theme-toggle" type="button" id="admin-theme-toggle" aria-pressed="false" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+    <main class="admin-shell">
+      <section class="admin-login-card" id="admin-login">
+        <h1 data-copy="loginTitle">چوونەژوورەوەی بەڕێوەبەر</h1>
+        <p data-copy="loginIntro">بۆ بەردەوامبوون، زانیاریی بەڕێوەبەر بنووسە.</p>
+        <form id="admin-login-form">
+          <label for="admin-username" data-copy="username">ناوی بەکارهێنەر</label>
+          <input id="admin-username" name="username" required autocomplete="username" />
+          <label for="admin-password" data-copy="password">وشەی نهێنی</label>
+          <input id="admin-password" name="password" type="password" required autocomplete="current-password" />
+          <button class="button" type="submit" data-copy="login">چوونەژوورەوە</button>
+        </form>
+      </section>
+      <section id="admin-dashboard" hidden>
+        <div class="admin-welcome">
+          <div><h1 data-copy="dashboard">پانێڵی بەڕێوەبەر</h1><p id="admin-identity"></p></div>
+          <button class="button button--outline" type="button" id="admin-logout" data-copy="logout">چوونەدەرەوە</button>
+        </div>
+        <div class="admin-stats" id="admin-stats" aria-live="polite"></div>
+        <nav class="admin-tabs" id="admin-tabs" aria-label="Admin sections"></nav>
+        <section class="admin-content" id="admin-content"></section>
+      </section>
+      <p class="admin-notice" id="admin-notice" role="status" hidden></p>
+    </main>
+  </body>
+</html>
